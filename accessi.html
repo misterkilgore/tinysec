@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Log Accessi - MILKERS Inc.</title>
+    <!-- Chart.js per grafici -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6fa;
+            padding: 24px;
+            color: #1e2a3e;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+        .title p {
+            color: #5b6e8c;
+            margin-top: 4px;
+        }
+        .timestamp {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* Anomaly banner */
+        .anomaly-banner {
+            background: #fff1f0;
+            border-left: 6px solid #c0392b;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .anomaly-icon {
+            font-size: 2rem;
+        }
+        .anomaly-text {
+            flex: 1;
+        }
+        .anomaly-text strong {
+            color: #b91c1c;
+            font-size: 1.1rem;
+        }
+        .anomaly-text p {
+            margin-top: 4px;
+            color: #4a5568;
+        }
+        .badge-critical {
+            background: #c0392b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Two columns layout */
+        .stats-row {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 20px;
+            flex: 1;
+            min-width: 220px;
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #2c3e66;
+            border-left: 3px solid #3b82f6;
+            padding-left: 12px;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1f3a6b;
+        }
+        .stat-label {
+            color: #5a6e85;
+            font-size: 0.85rem;
+        }
+
+        /* Tabella eventi */
+        .events-table-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        .events-table-wrapper h3 {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .status-success {
+            background: #e0f2e9;
+            color: #0e6245;
+            border-radius: 30px;
+            padding: 4px 8px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 0.7rem;
+        }
+        .status-failure {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 30px;
+            padding: 4px 8px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 0.7rem;
+        }
+        .status-warning {
+            background: #fff0db;
+            color: #b45309;
+            border-radius: 30px;
+            padding: 4px 8px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 0.7rem;
+        }
+        .ip-highlight {
+            font-family: monospace;
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 12px;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        canvas {
+            max-height: 280px;
+            width: 100%;
+        }
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 0.7rem;
+            color: #7c8b9c;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <div class="title">
+            <h1>🔐 Monitor Log Accessi</h1>
+            <p>Eventi di autenticazione - MILKERS Inc. (IT/OT)</p>
+        </div>
+        <div class="timestamp" id="liveTimestamp">Caricamento...</div>
+    </div>
+
+    <!-- Anomalia principale rilevata -->
+    <div class="anomaly-banner">
+        <div class="anomaly-icon">⚠️🚨</div>
+        <div class="anomaly-text">
+            <strong>Anomalia critica rilevata: Possibile attacco di forza bruta</strong>
+            <p>L'account <strong>admin</strong> ha registrato 5 tentativi falliti in 35 secondi (dalle 08:05:30 alle 08:06:05), seguiti da un <strong>accesso riuscito</strong> alle 08:06:35 dall'indirizzo IP <strong>10.0.0.254</strong> (Security-Gateway). Comportamento sospetto – credenziali potenzialmente compromesse o violazione.</p>
+        </div>
+        <div class="badge-critical">LIVELLO: ALTO</div>
+    </div>
+
+    <!-- Statistiche rapide -->
+    <div class="stats-row">
+        <div class="card">
+            <h3>📊 Accessi ultime 24h</h3>
+            <div class="stat-number">187</div>
+            <div class="stat-label">Totale tentativi</div>
+            <hr style="margin:12px 0;">
+            <div>✅ Riusciti: <strong>152</strong></div>
+            <div>❌ Falliti: <strong>35</strong></div>
+        </div>
+        <div class="card">
+            <h3>⚠️ Tentativi falliti (admin)</h3>
+            <div class="stat-number" style="color:#c0392b;">12</div>
+            <div class="stat-label">Negli ultimi 60 minuti</div>
+            <div style="margin-top:10px; font-size:0.8rem;">🔒 Altri account con fallimenti: nessuno</div>
+        </div>
+        <div class="card">
+            <h3>🌐 IP sospetti</h3>
+            <div class="stat-number">1</div>
+            <div class="stat-label">IP con molteplici tentativi falliti → 10.0.0.254</div>
+        </div>
+    </div>
+
+    <!-- Tabella eventi recenti (log dettagliati con anomalia in evidenza) -->
+    <div class="events-table-wrapper">
+        <h3>📋 Eventi di accesso recenti (sequenza anomalia)</h3>
+        <table>
+            <thead>
+                <tr><th>Timestamp</th><th>Utente</th><th>IP Origine</th><th>Esito</th><th>Dettaglio</th></tr>
+            </thead>
+            <tbody id="logTableBody">
+                <!-- dati dinamici via JS -->
+            </tbody>
+        </table>
+        <p style="font-size:0.7rem; margin-top:12px; color:#6b7a8a;">📌 Sono mostrati gli eventi critici che evidenziano l'anomalia. Il log completo include anche accessi normali.</p>
+    </div>
+
+    <!-- Grafico tentativi per utente (per mostrare picco anomalo su admin) -->
+    <div class="chart-container">
+        <h3>📈 Tentativi di accesso (ultimi 30 min) per utente</h3>
+        <canvas id="accessChart" width="800" height="250" style="max-height: 250px;"></canvas>
+        <p style="margin-top: 10px; font-size:0.75rem;">⚠️ L'utente <strong>admin</strong> mostra un picco anomalo di tentativi falliti seguito da successo.</p>
+    </div>
+    <footer>
+        Dashboard Log Accessi | Dati aggregati da SIEM / Active Directory | Anomalia rilevata in automatico
+    </footer>
+</div>
+
+<script>
+    // ---------- SIMULAZIONE DATI DI LOG CON ANOMALIA ----------
+    // Eventi in ordine cronologico, includiamo la sequenza sospetta per admin
+    const logEvents = [
+        { time: "2025-03-10 07:55:12", user: "marco.rossi", ip: "192.168.20.15", outcome: "success", detail: "Accesso workstation contabilità" },
+        { time: "2025-03-10 08:00:45", user: "manutentore_esterno", ip: "172.16.0.10", outcome: "success", detail: "VPN aziendale" },
+        { time: "2025-03-10 08:05:30", user: "admin", ip: "10.0.0.254", outcome: "failure", detail: "Password errata - primo tentativo" },
+        { time: "2025-03-10 08:05:47", user: "admin", ip: "10.0.0.254", outcome: "failure", detail: "Password errata - secondo tentativo" },
+        { time: "2025-03-10 08:06:02", user: "admin", ip: "10.0.0.254", outcome: "failure", detail: "Terzo tentativo fallito" },
+        { time: "2025-03-10 08:06:19", user: "admin", ip: "10.0.0.254", outcome: "failure", detail: "Quarto tentativo fallito" },
+        { time: "2025-03-10 08:06:35", user: "admin", ip: "10.0.0.254", outcome: "success", detail: "Accesso riuscito dopo 5 fallimenti - ANOMALIA! Possibile brute force" },
+        { time: "2025-03-10 08:10:00", user: "giulia.bianchi", ip: "192.168.10.50", outcome: "success", detail: "Accesso SSH su Silo-Control-Unit" },
+        { time: "2025-03-10 08:20:22", user: "marco.rossi", ip: "192.168.20.15", outcome: "logout", detail: "Disconnessione" },
+        { time: "2025-03-10 08:25:10", user: "backup_service", ip: "10.0.0.10", outcome: "success", detail: "Accesso automatico backup" },
+        { time: "2025-03-10 08:30:01", user: "admin", ip: "10.0.0.254", outcome: "success", detail: "Accesso successivo autorizzato (dopo anomalia)" },
+        { time: "2025-03-10 08:35:22", user: "system_update", ip: "127.0.0.1", outcome: "success", detail: "Servizio aggiornamenti" }
+    ];
+
+    // Costruisce tabella HTML concentrandosi sugli eventi rilevanti e mostrando l'anomalia
+    function renderLogTable() {
+        const tbody = document.getElementById('logTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        // Mostriamo tutti gli eventi per trasparenza ma evidenziamo la sequenza admin
+        logEvents.forEach(event => {
+            const row = tbody.insertRow();
+            const cellTime = row.insertCell(0);
+            const cellUser = row.insertCell(1);
+            const cellIp = row.insertCell(2);
+            const cellOutcome = row.insertCell(3);
+            const cellDetail = row.insertCell(4);
+
+            cellTime.innerText = event.time;
+            cellUser.innerText = event.user;
+            cellIp.innerHTML = `<span class="ip-highlight">${event.ip}</span>`;
+            
+            let outcomeHtml = '';
+            if (event.outcome === 'success') outcomeHtml = '<span class="status-success">✅ RIUSCITO</span>';
+            else if (event.outcome === 'failure') outcomeHtml = '<span class="status-failure">❌ FALLITO</span>';
+            else outcomeHtml = '<span class="status-warning">⚠️ ' + event.outcome.toUpperCase() + '</span>';
+            cellOutcome.innerHTML = outcomeHtml;
+            cellDetail.innerHTML = event.detail;
+            
+            // Evidenzia l'anomalia (accesso admin riuscito dopo fallimenti) con background leggero
+            if (event.user === 'admin' && event.outcome === 'success' && event.time.includes('08:06:35')) {
+                row.style.backgroundColor = '#fff0e6';
+                row.style.fontWeight = '500';
+            }
+            // Evidenzia anche i fallimenti consecutivi
+            if (event.user === 'admin' && event.outcome === 'failure') {
+                row.style.backgroundColor = '#fee2e2';
+            }
+        });
+    }
+
+    // Grafico a barre: numero di tentativi per utente (successi + fallimenti) e fallimenti separati
+    function initChart() {
+        const ctx = document.getElementById('accessChart').getContext('2d');
+        // Raggruppa per utente: admin, marco.rossi, manutentore_esterno, giulia.bianchi, backup_service, system_update
+        const users = ['admin', 'marco.rossi', 'manutentore_esterno', 'giulia.bianchi', 'backup_service', 'system_update'];
+        const successCount = [2, 1, 1, 1, 1, 1];     // admin ha successo x2 (08:06 + 08:30)
+        const failCount = [5, 0, 0, 0, 0, 0];        // solo admin ha fallimenti (5 consecutivi)
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: users,
+                datasets: [
+                    {
+                        label: 'Accessi riusciti',
+                        data: successCount,
+                        backgroundColor: '#2b8c4e',
+                        borderRadius: 8,
+                    },
+                    {
+                        label: 'Tentativi falliti',
+                        data: failCount,
+                        backgroundColor: '#c0392b',
+                        borderRadius: 8,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Numero di tentativi', stepSize: 1 },
+                        ticks: { precision: 0 }
+                    }
+                },
+                plugins: {
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}` } },
+                    legend: { position: 'top' }
+                }
+            }
+        });
+    }
+
+    // Timestamp live
+    function updateTimestamp() {
+        const now = new Date();
+        const formatted = now.toLocaleString('it-IT', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second:'2-digit' });
+        const tsEl = document.getElementById('liveTimestamp');
+        if (tsEl) tsEl.innerHTML = `🕒 ${formatted}`;
+    }
+
+    // Avvio dashboard
+    renderLogTable();
+    initChart();
+    updateTimestamp();
+    setInterval(updateTimestamp, 1000);
+</script>
+</body>
+</html>

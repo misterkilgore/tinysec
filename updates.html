@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Aggiornamenti Software - MILKERS Inc.</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f1f5f9;
+            padding: 24px;
+            color: #0f172a;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .title h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .title p {
+            color: #475569;
+            margin-top: 4px;
+        }
+        .timestamp {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* Anomaly banners */
+        .anomalies-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+        .anomaly-card {
+            background: #fffaf0;
+            border-left: 6px solid #e67e22;
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .anomaly-card.critical {
+            background: #fff1f0;
+            border-left-color: #c0392b;
+        }
+        .anomaly-icon {
+            font-size: 2rem;
+        }
+        .anomaly-text {
+            flex: 1;
+        }
+        .anomaly-text strong {
+            font-size: 1.05rem;
+        }
+        .anomaly-text p {
+            color: #5a6874;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        .badge-critical {
+            background: #c0392b;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .badge-warning {
+            background: #e67e22;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Stat cards */
+        .stats-row {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        .stat-card h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+            border-left: 3px solid #3b82f6;
+            padding-left: 12px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f3a6b;
+        }
+        .stat-sub {
+            font-size: 0.75rem;
+            color: #6c7a8e;
+            margin-top: 5px;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 8px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #2b8c4e;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        /* Asset table */
+        .asset-table-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        .asset-table-wrapper h3 {
+            margin-bottom: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .status-updated {
+            background: #e0f2e9;
+            color: #0e6245;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .status-pending {
+            background: #fff0db;
+            color: #b45309;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .status-failed {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .status-obsolete {
+            background: #ffd9c4;
+            color: #9b2c1d;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        canvas {
+            max-height: 260px;
+            width: 100%;
+        }
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 0.7rem;
+            color: #7c8b9c;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <div class="title">
+            <h1>🔄 Monitor Aggiornamenti Software & Firmware</h1>
+            <p>Stato patch, versioni firmware e aggiornamenti di sicurezza - MILKERS Inc.</p>
+        </div>
+        <div class="timestamp" id="liveTimestamp">Caricamento...</div>
+    </div>
+
+    <!-- Banner anomalie -->
+    <div class="anomalies-container">
+        <div class="anomaly-card critical">
+            <div class="anomaly-icon">⚠️🔧</div>
+            <div class="anomaly-text">
+                <strong>🔴 Anomalia critica: Firmware PLC obsoleto con vulnerabilità note</strong>
+                <p>PLC Silo-Control-Unit (ID: plc-01) versione firmware 1.2.3. L'ultima versione stabile è 2.0.1 (rilasciata 14 mesi fa). La versione attuale presenta 3 vulnerabilità CVE note (CVE-2024-XXXX, CVE-2024-YYYY).</p>
+            </div>
+            <div class="badge-critical">CRITICAL</div>
+        </div>
+        <div class="anomaly-card critical">
+            <div class="anomaly-icon">⚠️🔏</div>
+            <div class="anomaly-text">
+                <strong>🔴 Aggiornamento firmware fallito: firma digitale non valida</strong>
+                <p>Tentativo di aggiornamento PLC-01 eseguito il 10/03/2025 alle 08:30:15 con esito negativo. Motivo: "Firma digitale del pacchetto non verificata". L'asset è rimasto sulla versione vulnerabile.</p>
+            </div>
+            <div class="badge-critical">CRITICAL</div>
+        </div>
+        <div class="anomaly-card">
+            <div class="anomaly-icon">⚠️💻</div>
+            <div class="anomaly-text">
+                <strong>🟠 Workstation con aggiornamenti Windows in forte ritardo</strong>
+                <p>PC Workstation-Contabilita (192.168.20.15) ultimo aggiornamento critico installato il 12/02/2025 (35 giorni fa). 12 patch di sicurezza in sospeso, di cui 3 "critiche".</p>
+            </div>
+            <div class="badge-warning">ALTA</div>
+        </div>
+    </div>
+
+    <!-- Statistiche generali -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <h3>📊 Asset monitorati</h3>
+            <div class="stat-number">12</div>
+            <div class="stat-sub">Tra server, PLC, workstation e periferiche</div>
+        </div>
+        <div class="stat-card">
+            <h3>✅ Asset aggiornati</h3>
+            <div class="stat-number">8</div>
+            <div class="stat-sub">(66% di conformità)</div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 66%; background:#2b8c4e;"></div></div>
+        </div>
+        <div class="stat-card">
+            <h3>⚠️ Asset con aggiornamenti critici in sospeso</h3>
+            <div class="stat-number">4</div>
+            <div class="stat-sub">2 PLC, 1 workstation, 1 server</div>
+        </div>
+    </div>
+
+    <!-- Tabella asset con dettaglio aggiornamenti -->
+    <div class="asset-table-wrapper">
+        <h3>📋 Stato aggiornamenti per asset (dettaglio anomalie)</h3>
+        <table id="updateTable">
+            <thead>
+                <tr><th>Asset</th><th>Tipo</th><th>IP</th><th>Versione attuale</th><th>Ultima versione disponibile</th><th>Esito ultimo aggiornamento</th><th>Stato</th></tr>
+            </thead>
+            <tbody id="updateTableBody">
+                <!-- popolato via JS -->
+            </tbody>
+        </table>
+        <p style="font-size:0.7rem; margin-top:12px;">📌 Le righe in rosso indicano anomalie critiche (firmware obsoleto o aggiornamento fallito).</p>
+    </div>
+
+    <!-- Grafico: asset per criticità di update -->
+    <div class="chart-container">
+        <h3>📈 Distribuzione stato aggiornamenti</h3>
+        <canvas id="updateChart" width="400" height="200" style="max-height: 240px;"></canvas>
+    </div>
+    <footer>
+        Dashboard Aggiornamenti | Dati rilevati da WSUS, sistema di gestione patch e tool PLC.
+    </footer>
+</div>
+
+<script>
+    // Dataset asset (simulazione)
+    const assetsUpdate = [
+        { name: "Silo-Control-Unit", type: "PLC industriale", ip: "192.168.10.50", currentVer: "1.2.3", latestVer: "2.0.1", lastUpdateAttempt: "2025-03-10 08:30:15", result: "fallito - firma non valida", status: "obsolete_failed" },
+        { name: "Temp-Sensor-Fermentazione", type: "Sensore IoT", ip: "192.168.10.101", currentVer: "2.0.8", latestVer: "2.1.0", lastUpdateAttempt: "2025-03-05", result: "non eseguito", status: "pending" },
+        { name: "Logistics-DB", type: "Server", ip: "10.0.0.10", currentVer: "Windows Server 2022 (build 20348)", latestVer: "Aggiornamenti cumulativi Marzo 2025", lastUpdateAttempt: "2025-03-09", result: "successo parziale (2 patch mancanti)", status: "pending" },
+        { name: "Workstation-Contabilita", type: "Workstation", ip: "192.168.20.15", currentVer: "Windows 10 22H2 (build 19045.2486)", latestVer: "build 19045.4046 (agg. marzo)", lastUpdateAttempt: "2025-02-12", result: "nessun aggiornamento da 35 giorni", status: "critical_delay" },
+        { name: "Security-Gateway", type: "Firewall", ip: "10.0.0.254", currentVer: "pfSense 2.6.0", latestVer: "2.7.2", lastUpdateAttempt: "2025-02-20", result: "fallito - dipendenze", status: "pending" },
+        { name: "Printer-Ufficio-Soci", type: "Peripheral", ip: "192.168.20.200", currentVer: "Firmware 1.0.3", latestVer: "1.2.0", lastUpdateAttempt: "2025-03-01", result: "OK", status: "updated" },
+        { name: "API Gateway Cloud (ERP)", type: "Cloud Service", ip: "52.143.45.110", currentVer: "Gestito da provider", latestVer: "N/A", lastUpdateAttempt: "Auto", result: "Automatico", status: "updated" }
+    ];
+
+    function renderAssetTable() {
+        const tbody = document.getElementById('updateTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        assetsUpdate.forEach(asset => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = asset.name;
+            row.insertCell(1).innerText = asset.type;
+            row.insertCell(2).innerHTML = `<span style="font-family:monospace;">${asset.ip}</span>`;
+            row.insertCell(3).innerText = asset.currentVer;
+            row.insertCell(4).innerText = asset.latestVer;
+            row.insertCell(5).innerText = asset.lastUpdateAttempt + " - " + asset.result;
+            
+            let statusHtml = '';
+            if (asset.status === 'updated') statusHtml = '<span class="status-updated">✅ Aggiornato</span>';
+            else if (asset.status === 'pending') statusHtml = '<span class="status-pending">⏳ In sospeso</span>';
+            else if (asset.status === 'obsolete_failed') statusHtml = '<span class="status-failed">❌ Obsoleto + fallito</span>';
+            else if (asset.status === 'critical_delay') statusHtml = '<span class="status-obsolete">⚠️ Critico in ritardo</span>';
+            else statusHtml = '<span class="status-pending">⚠️ Da verificare</span>';
+            row.insertCell(6).innerHTML = statusHtml;
+            
+            // Evidenzia righe anomalie
+            if (asset.status === 'obsolete_failed' || asset.status === 'critical_delay') {
+                row.style.backgroundColor = '#ffe6e6';
+                row.style.fontWeight = '500';
+            } else if (asset.status === 'pending') {
+                row.style.backgroundColor = '#fff8e7';
+            }
+        });
+    }
+
+    // Grafico a torta: numero asset per categoria stato
+    function initChart() {
+        const ctx = document.getElementById('updateChart').getContext('2d');
+        const updated = assetsUpdate.filter(a => a.status === 'updated').length;
+        const pending = assetsUpdate.filter(a => a.status === 'pending').length;
+        const obsoleteFailed = assetsUpdate.filter(a => a.status === 'obsolete_failed').length;
+        const criticalDelay = assetsUpdate.filter(a => a.status === 'critical_delay').length;
+        
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Aggiornati', 'In sospeso', 'Obsoleti + fallito', 'Critico in ritardo'],
+                datasets: [{
+                    data: [updated, pending, obsoleteFailed, criticalDelay],
+                    backgroundColor: ['#2b8c4e', '#e67e22', '#c0392b', '#e67e22'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw} asset` } }
+                }
+            }
+        });
+    }
+
+    function updateTimestamp() {
+        const now = new Date();
+        const formatted = now.toLocaleString('it-IT', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second:'2-digit' });
+        document.getElementById('liveTimestamp').innerHTML = `🕒 ${formatted}`;
+    }
+
+    renderAssetTable();
+    initChart();
+    updateTimestamp();
+    setInterval(updateTimestamp, 1000);
+</script>
+</body>
+</html>

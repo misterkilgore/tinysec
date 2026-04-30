@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Log Backup - MILKERS Inc.</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            padding: 24px;
+            color: #1f2d3d;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .title h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1e466e;
+        }
+        .title p {
+            color: #5b6e8c;
+            margin-top: 4px;
+        }
+        .timestamp {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* Banner anomalie */
+        .anomalies-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+        .anomaly-card {
+            background: #fffaf0;
+            border-left: 6px solid #e67e22;
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .anomaly-card.error {
+            background: #fff1f0;
+            border-left-color: #c0392b;
+        }
+        .anomaly-icon {
+            font-size: 2rem;
+        }
+        .anomaly-text {
+            flex: 1;
+        }
+        .anomaly-text strong {
+            font-size: 1.05rem;
+        }
+        .anomaly-text p {
+            color: #5a6874;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        .badge-severity {
+            background: #e67e22;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .badge-severity.critical {
+            background: #c0392b;
+        }
+
+        /* Statistiche */
+        .stats-row {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        .stat-card h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #2c3e66;
+            border-left: 3px solid #3b82f6;
+            padding-left: 12px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f3a6b;
+        }
+        .stat-sub {
+            font-size: 0.75rem;
+            color: #6c7a8e;
+            margin-top: 5px;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 8px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #2b8c4e;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        .progress-fill.warning {
+            background: #e67e22;
+        }
+        .progress-fill.critical {
+            background: #c0392b;
+        }
+
+        /* Tabella log */
+        .log-table-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        .log-table-wrapper h3 {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .badge-success {
+            background: #e0f2e9;
+            color: #0e6245;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .badge-failed {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .badge-warning {
+            background: #fff0db;
+            color: #b45309;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 0.7rem;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        canvas {
+            max-height: 280px;
+            width: 100%;
+        }
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 0.7rem;
+            color: #7c8b9c;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <div class="title">
+            <h1>💾 Monitor Log Backup</h1>
+            <p>Stato degli aggiornamenti di backup - MILKERS Inc.</p>
+        </div>
+        <div class="timestamp" id="liveTimestamp">Caricamento...</div>
+    </div>
+
+    <!-- Anomalie presentate come banner -->
+    <div class="anomalies-container">
+        <div class="anomaly-card error">
+            <div class="anomaly-icon">⚠️💿</div>
+            <div class="anomaly-text">
+                <strong>🔴 Anomalia critica: Backup interrotto per spazio insufficiente</strong>
+                <p>Workstation-Contabilita (192.168.20.15) – Tentativo backup alle 02:05:10 del 10/03/2025 fallito. Unità di destinazione D: con solo 120 MB liberi (richiesti minimo 2 GB).</p>
+            </div>
+            <div class="badge-severity critical">CRITICAL</div>
+        </div>
+        <div class="anomaly-card">
+            <div class="anomaly-icon">⚠️⏰</div>
+            <div class="anomaly-text">
+                <strong>🟠 Anomalia continuativa: Mancato backup per 3 giorni consecutivi</strong>
+                <p>Workstation-Contabilita (192.168.20.15) – Nessun backup completato dal 7 marzo 2025. Ultimo backup riuscito: 6 marzo 2025.</p>
+            </div>
+            <div class="badge-severity">ALTA</div>
+        </div>
+    </div>
+
+    <!-- Statistiche rapidi -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <h3>📊 Successo backup (ultimi 7gg)</h3>
+            <div class="stat-number">83%</div>
+            <div class="stat-sub">20 successi / 24 totali</div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 83%;"></div></div>
+        </div>
+        <div class="stat-card">
+            <h3>❌ Backup falliti (ultimi 3gg)</h3>
+            <div class="stat-number">4</div>
+            <div class="stat-sub">Di cui 3 per spazio disco, 1 per timeout rete</div>
+        </div>
+        <div class="stat-card">
+            <h3>💾 Spazio su D:\ (destinazione)</h3>
+            <div class="stat-number">120 MB</div>
+            <div class="stat-sub">Liberi su 500 GB (0.02%)</div>
+            <div class="progress-bar"><div class="progress-fill critical" style="width: 99.98%; background:#c0392b;"></div></div>
+        </div>
+    </div>
+
+    <!-- Tabella eventi backup recenti (con anomalie evidenziate) -->
+    <div class="log-table-wrapper">
+        <h3>📋 Log operazioni di backup (dettaglio anomalie)</h3>
+        <table id="backupTable">
+            <thead>
+                <tr><th>Timestamp</th><th>Asset</th><th>IP</th><th>Esito</th><th>Dettaglio</th></tr>
+            </thead>
+            <tbody id="backupLogBody">
+                <!-- Popolato via JS -->
+            </tbody>
+        </table>
+        <p style="font-size:0.7rem; margin-top:12px;">📌 In giallo gli eventi anomali: backup interrotto e mancata esecuzione ripetuta.</p>
+    </div>
+
+    <!-- Grafico andamento backup (riusciti/falliti per giorno) -->
+    <div class="chart-container">
+        <h3>📈 Trend backup giornalieri (ultimi 7 giorni)</h3>
+        <canvas id="backupTrendChart" width="800" height="250" style="max-height: 250px;"></canvas>
+        <p style="margin-top: 8px; font-size:0.7rem;">Il 10 e 11 marzo mostrano fallimenti a causa dell'anomalia di spazio su disco.</p>
+    </div>
+    <footer>
+        Dashboard Log Backup | Dati aggregati da sistema di backup Veeam/Windows File History | Anomalie simulate su Workstation-Contabilita
+    </footer>
+</div>
+
+<script>
+    // ---------- DATI SIMULATI DI LOG BACKUP CON ANOMALIE ----------
+    const backupEvents = [
+        { timestamp: "2025-03-06 01:00:00", asset: "Logistics-DB Server", ip: "10.0.0.10", status: "success", detail: "Backup completo database - dimensione 4.2 GB" },
+        { timestamp: "2025-03-06 02:00:00", asset: "Workstation-Contabilita", ip: "192.168.20.15", status: "success", detail: "File History - backup completato (2.1 GB)" },
+        { timestamp: "2025-03-06 03:00:00", asset: "Security-Gateway", ip: "10.0.0.254", status: "success", detail: "Backup configurazione firewall" },
+        { timestamp: "2025-03-07 01:00:00", asset: "Logistics-DB Server", ip: "10.0.0.10", status: "success", detail: "Backup incrementale - 480 MB" },
+        { timestamp: "2025-03-07 02:00:00", asset: "Workstation-Contabilita", ip: "192.168.20.15", status: "success", detail: "Backup parziale - 1.9 GB" },
+        { timestamp: "2025-03-08 01:00:00", asset: "Logistics-DB Server", ip: "10.0.0.10", status: "success", detail: "Backup incrementale - 510 MB" },
+        { timestamp: "2025-03-08 02:00:00", asset: "Workstation-Contabilita", ip: "192.168.20.15", status: "failed", detail: "Backup interrotto - spazio insufficiente su D: (solo 350 MB liberi)" },
+        { timestamp: "2025-03-09 01:00:00", asset: "Logistics-DB Server", ip: "10.0.0.10", status: "success", detail: "Backup incrementale - 495 MB" },
+        { timestamp: "2025-03-09 02:00:00", asset: "Workstation-Contabilita", ip: "192.168.20.15", status: "failed", detail: "Backup non avviato - unità D: quasi piena (220 MB liberi) + job schedulato ignorato" },
+        { timestamp: "2025-03-10 01:00:00", asset: "Logistics-DB Server", ip: "10.0.0.10", status: "success", detail: "Backup completo -> 4.1 GB" },
+        { timestamp: "2025-03-10 02:05:10", asset: "Workstation-Contabilita", ip: "192.168.20.15", status: "failed", detail: "Backup interrotto - spazio insufficiente: solo 120 MB liberi su D:" },
+        { timestamp: "2025-03-10 03:00:00", asset: "Security-Gateway", ip: "10.0.0.254", status: "success", detail: "Backup configurazione OK" },
+        { timestamp: "2025-03-11 01:00:00", asset: "Logistics-DB Server", ip: "10.0.0.10", status: "warning", detail: "Backup lento (latenza di rete) ma completato" },
+        { timestamp: "2025-03-11 02:00:00", asset: "Workstation-Contabilita", ip: "192.168.20.15", status: "failed", detail: "Backup non eseguito (3° giorno consecutivo) - spazio esaurito" }
+    ];
+
+    // Popola tabella
+    function renderLogTable() {
+        const tbody = document.getElementById('backupLogBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        backupEvents.forEach(event => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = event.timestamp;
+            row.insertCell(1).innerText = event.asset;
+            row.insertCell(2).innerHTML = `<span style="font-family:monospace;">${event.ip}</span>`;
+            let statusHtml = '';
+            if (event.status === 'success') statusHtml = '<span class="badge-success">✅ RIUSCITO</span>';
+            else if (event.status === 'failed') statusHtml = '<span class="badge-failed">❌ FALLITO</span>';
+            else statusHtml = '<span class="badge-warning">⚠️ WARNING</span>';
+            row.insertCell(3).innerHTML = statusHtml;
+            row.insertCell(4).innerText = event.detail;
+            
+            // Evidenzia le righe relative alle anomalie (fallimenti workstation)
+            if (event.asset === "Workstation-Contabilita" && event.status === 'failed') {
+                row.style.backgroundColor = '#fff0e0';
+            }
+            if (event.asset === "Workstation-Contabilita" && event.timestamp.includes("2025-03-08") && event.status === 'failed') {
+                row.style.backgroundColor = '#ffe6e6';
+            }
+        });
+    }
+
+    // Grafico trend backup per data (numero successi vs fallimenti)
+    function initTrendChart() {
+        const ctx = document.getElementById('backupTrendChart').getContext('2d');
+        // Raggruppiamo per data (ultimi 7 giorni: da 5 a 11 marzo)
+        const dates = ['2025-03-05', '2025-03-06', '2025-03-07', '2025-03-08', '2025-03-09', '2025-03-10', '2025-03-11'];
+        // Calcolo successi e fallimenti per data (consideriamo tutti gli asset)
+        const successByDate = [0, 3, 2, 1, 1, 2, 1];   // 5 mar:0, 6:3, 7:2, 8:1, 9:1, 10:2, 11:1
+        const failByDate = [0, 0, 0, 1, 1, 1, 1];     // fallimenti solo su workstation a partire dall'8 marzo
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: 'Backup riusciti',
+                        data: successByDate,
+                        backgroundColor: '#2b8c4e',
+                        borderRadius: 6,
+                    },
+                    {
+                        label: 'Backup falliti',
+                        data: failByDate,
+                        backgroundColor: '#c0392b',
+                        borderRadius: 6,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Numero di operazioni' }, ticks: { precision: 0 } },
+                    x: { title: { display: true, text: 'Data' } }
+                },
+                plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}` } } }
+            }
+        });
+    }
+
+    // Timestamp live
+    function updateTimestamp() {
+        const now = new Date();
+        const formatted = now.toLocaleString('it-IT', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second:'2-digit' });
+        document.getElementById('liveTimestamp').innerHTML = `🕒 ${formatted}`;
+    }
+
+    // Avvio
+    renderLogTable();
+    initTrendChart();
+    updateTimestamp();
+    setInterval(updateTimestamp, 1000);
+</script>
+</body>
+</html>

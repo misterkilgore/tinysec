@@ -1,0 +1,182 @@
+2026-04-30 11:37:52,151 - INFO - Simulazione accessi avviata. Probabilità blacklist: 30.0%
+2026-04-30 11:37:52,152 - INFO - Invio eventi a n8n su: http://localhost:5678/webhook/access-monitor
+2026-04-30 11:37:52,152 - INFO - Log locale: access_monitor.log
+{"timestamp": "2026-04-30T11:37:52.154236", "user": "mario_rossi", "source_ip": "198.51.100.77", "service": "FTP", "blocklisted": true, "success": false}
+2026-04-30 11:37:52,154 - INFO - Evento registrato: 198.51.100.77 - mario_rossi - blacklist=True
+2026-04-30 11:37:52,418 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:38:02.420949", "user": "cliente_zjl", "source_ip": "45.142.120.34", "service": "Portale_clienti", "blocklisted": true, "success": false}
+2026-04-30 11:38:02,422 - INFO - Evento registrato: 45.142.120.34 - cliente_zjl - blacklist=True
+2026-04-30 11:38:02,445 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:38:12.447439", "user": "mario_rossi", "source_ip": "45.142.120.34", "service": "VPN", "blocklisted": true, "success": false}
+2026-04-30 11:38:12,448 - INFO - Evento registrato: 45.142.120.34 - mario_rossi - blacklist=True
+2026-04-30 11:38:12,491 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:38:22.494440", "user": "luca_bianchi", "source_ip": "103.115.18.200", "service": "Portale_clienti", "blocklisted": true, "success": false}
+2026-04-30 11:38:22,495 - INFO - Evento registrato: 103.115.18.200 - luca_bianchi - blacklist=True
+2026-04-30 11:38:22,521 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:38:32.524313", "user": "admin", "source_ip": "87.12.34.56", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:38:32,525 - INFO - Evento registrato: 87.12.34.56 - admin - blacklist=False
+2026-04-30 11:38:32,562 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:38:42.566890", "user": "admin", "source_ip": "95.45.23.11", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:38:42,568 - INFO - Evento registrato: 95.45.23.11 - admin - blacklist=False
+2026-04-30 11:38:42,604 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:38:52.607467", "user": "extern_geometra", "source_ip": "185.130.5.253", "service": "Portale_clienti", "blocklisted": true, "success": true}
+2026-04-30 11:38:52,608 - INFO - Evento registrato: 185.130.5.253 - extern_geometra - blacklist=True
+2026-04-30 11:38:52,641 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:39:02.642953", "user": "extern_geometra", "source_ip": "192.168.1.101", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:39:02,643 - INFO - Evento registrato: 192.168.1.101 - extern_geometra - blacklist=False
+2026-04-30 11:39:02,662 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:39:12.664163", "user": "mario_rossi", "source_ip": "203.0.113.88", "service": "RDP", "blocklisted": true, "success": false}
+2026-04-30 11:39:12,664 - INFO - Evento registrato: 203.0.113.88 - mario_rossi - blacklist=True
+2026-04-30 11:39:12,693 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:39:22.696242", "user": "cliente_zjl", "source_ip": "192.168.1.101", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:39:22,697 - INFO - Evento registrato: 192.168.1.101 - cliente_zjl - blacklist=False
+2026-04-30 11:39:22,720 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:39:32.723159", "user": "admin", "source_ip": "95.45.23.11", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:39:32,724 - INFO - Evento registrato: 95.45.23.11 - admin - blacklist=False
+2026-04-30 11:39:32,759 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:39:42.761478", "user": "admin", "source_ip": "103.115.18.200", "service": "VPN", "blocklisted": true, "success": false}
+2026-04-30 11:39:42,762 - INFO - Evento registrato: 103.115.18.200 - admin - blacklist=True
+2026-04-30 11:39:42,781 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:39:52.784567", "user": "cliente_zjl", "source_ip": "192.168.1.103", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:39:52,785 - INFO - Evento registrato: 192.168.1.103 - cliente_zjl - blacklist=False
+2026-04-30 11:39:52,809 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:40:02.812838", "user": "mario_rossi", "source_ip": "87.12.34.56", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:40:02,813 - INFO - Evento registrato: 87.12.34.56 - mario_rossi - blacklist=False
+2026-04-30 11:40:02,847 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:40:12.850177", "user": "luca_bianchi", "source_ip": "95.45.23.11", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:40:12,851 - INFO - Evento registrato: 95.45.23.11 - luca_bianchi - blacklist=False
+2026-04-30 11:40:12,891 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:40:22.893567", "user": "luca_bianchi", "source_ip": "192.168.1.102", "service": "VPN", "blocklisted": false, "success": false}
+2026-04-30 11:40:22,894 - INFO - Evento registrato: 192.168.1.102 - luca_bianchi - blacklist=False
+2026-04-30 11:40:22,930 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:40:32.933422", "user": "luca_bianchi", "source_ip": "198.51.100.77", "service": "VPN", "blocklisted": true, "success": true}
+2026-04-30 11:40:32,934 - INFO - Evento registrato: 198.51.100.77 - luca_bianchi - blacklist=True
+2026-04-30 11:40:32,969 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:40:42.971655", "user": "mario_rossi", "source_ip": "45.142.120.34", "service": "RDP", "blocklisted": true, "success": true}
+2026-04-30 11:40:42,972 - INFO - Evento registrato: 45.142.120.34 - mario_rossi - blacklist=True
+2026-04-30 11:40:42,994 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:40:52.997159", "user": "admin", "source_ip": "87.12.34.56", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:40:52,998 - INFO - Evento registrato: 87.12.34.56 - admin - blacklist=False
+2026-04-30 11:40:53,027 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:41:03.029735", "user": "luca_bianchi", "source_ip": "185.130.5.253", "service": "Webmail", "blocklisted": true, "success": false}
+2026-04-30 11:41:03,030 - INFO - Evento registrato: 185.130.5.253 - luca_bianchi - blacklist=True
+2026-04-30 11:41:03,046 - WARNING - Risposta n8n non 200: 404
+2026-04-30 11:41:09,780 - INFO - Simulazione interrotta dall'utente.
+2026-04-30 11:41:11,685 - INFO - Simulazione accessi avviata. Probabilità blacklist: 30.0%
+2026-04-30 11:41:11,685 - INFO - Invio eventi a n8n su: http://localhost:5678/webhook-test/access_monitor
+2026-04-30 11:41:11,686 - INFO - Log locale: access_monitor.log
+{"timestamp": "2026-04-30T11:41:11.687686", "user": "mario_rossi", "source_ip": "203.0.113.88", "service": "Portale_clienti", "blocklisted": true, "success": false}
+2026-04-30 11:41:11,688 - INFO - Evento registrato: 203.0.113.88 - mario_rossi - blacklist=True
+2026-04-30 11:41:11,725 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:41:21.727700", "user": "extern_geometra", "source_ip": "95.45.23.11", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:41:21,728 - INFO - Evento registrato: 95.45.23.11 - extern_geometra - blacklist=False
+2026-04-30 11:41:21,924 - INFO - Inviato a n8n (status 200)
+{"timestamp": "2026-04-30T11:41:31.927553", "user": "cliente_zjl", "source_ip": "192.168.1.103", "service": "RDP", "blocklisted": false, "success": true}
+2026-04-30 11:41:31,928 - INFO - Evento registrato: 192.168.1.103 - cliente_zjl - blacklist=False
+2026-04-30 11:41:31,946 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:41:41.948975", "user": "extern_geometra", "source_ip": "87.12.34.56", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:41:41,950 - INFO - Evento registrato: 87.12.34.56 - extern_geometra - blacklist=False
+2026-04-30 11:41:41,969 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:41:51.971834", "user": "mario_rossi", "source_ip": "87.12.34.56", "service": "RDP", "blocklisted": false, "success": true}
+2026-04-30 11:41:51,973 - INFO - Evento registrato: 87.12.34.56 - mario_rossi - blacklist=False
+2026-04-30 11:41:52,002 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:42:02.005090", "user": "extern_geometra", "source_ip": "192.168.1.103", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:42:02,006 - INFO - Evento registrato: 192.168.1.103 - extern_geometra - blacklist=False
+2026-04-30 11:42:02,032 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:42:12.035663", "user": "extern_geometra", "source_ip": "192.168.1.102", "service": "RDP", "blocklisted": false, "success": true}
+2026-04-30 11:42:12,036 - INFO - Evento registrato: 192.168.1.102 - extern_geometra - blacklist=False
+2026-04-30 11:42:12,066 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:42:22.069381", "user": "extern_geometra", "source_ip": "203.0.113.88", "service": "Webmail", "blocklisted": true, "success": false}
+2026-04-30 11:42:22,071 - INFO - Evento registrato: 203.0.113.88 - extern_geometra - blacklist=True
+2026-04-30 11:42:22,087 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:42:32.089112", "user": "luca_bianchi", "source_ip": "192.168.1.103", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:42:32,089 - INFO - Evento registrato: 192.168.1.103 - luca_bianchi - blacklist=False
+2026-04-30 11:42:32,103 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:42:42.105698", "user": "mario_rossi", "source_ip": "192.168.1.103", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:42:42,106 - INFO - Evento registrato: 192.168.1.103 - mario_rossi - blacklist=False
+2026-04-30 11:42:42,127 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:42:52.129576", "user": "cliente_zjl", "source_ip": "95.45.23.11", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:42:52,130 - INFO - Evento registrato: 95.45.23.11 - cliente_zjl - blacklist=False
+2026-04-30 11:42:52,142 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:43:02.144846", "user": "mario_rossi", "source_ip": "103.115.18.200", "service": "Portale_clienti", "blocklisted": true, "success": false}
+2026-04-30 11:43:02,146 - INFO - Evento registrato: 103.115.18.200 - mario_rossi - blacklist=True
+2026-04-30 11:43:02,164 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:43:12.166824", "user": "admin", "source_ip": "45.142.120.34", "service": "Webmail", "blocklisted": true, "success": false}
+2026-04-30 11:43:12,168 - INFO - Evento registrato: 45.142.120.34 - admin - blacklist=True
+2026-04-30 11:43:12,182 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:43:22.184241", "user": "admin", "source_ip": "87.12.34.56", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:43:22,185 - INFO - Evento registrato: 87.12.34.56 - admin - blacklist=False
+2026-04-30 11:43:22,203 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:43:32.206579", "user": "luca_bianchi", "source_ip": "198.51.100.77", "service": "Portale_clienti", "blocklisted": true, "success": false}
+2026-04-30 11:43:32,207 - INFO - Evento registrato: 198.51.100.77 - luca_bianchi - blacklist=True
+2026-04-30 11:43:32,224 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:43:42.226576", "user": "luca_bianchi", "source_ip": "95.45.23.11", "service": "RDP", "blocklisted": false, "success": true}
+2026-04-30 11:43:42,227 - INFO - Evento registrato: 95.45.23.11 - luca_bianchi - blacklist=False
+2026-04-30 11:43:42,247 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:43:52.249763", "user": "luca_bianchi", "source_ip": "192.168.1.103", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:43:52,251 - INFO - Evento registrato: 192.168.1.103 - luca_bianchi - blacklist=False
+2026-04-30 11:43:52,264 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:44:02.266629", "user": "luca_bianchi", "source_ip": "192.168.1.103", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:44:02,267 - INFO - Evento registrato: 192.168.1.103 - luca_bianchi - blacklist=False
+2026-04-30 11:44:02,279 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:44:12.282159", "user": "admin", "source_ip": "192.168.1.101", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:44:12,283 - INFO - Evento registrato: 192.168.1.101 - admin - blacklist=False
+2026-04-30 11:44:12,319 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:44:22.322264", "user": "extern_geometra", "source_ip": "87.12.34.56", "service": "Portale_clienti", "blocklisted": false, "success": true}
+2026-04-30 11:44:22,323 - INFO - Evento registrato: 87.12.34.56 - extern_geometra - blacklist=False
+2026-04-30 11:44:22,338 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:44:32.340748", "user": "mario_rossi", "source_ip": "192.168.1.101", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:44:32,341 - INFO - Evento registrato: 192.168.1.101 - mario_rossi - blacklist=False
+2026-04-30 11:44:32,375 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:44:42.377823", "user": "admin", "source_ip": "95.45.23.11", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:44:42,379 - INFO - Evento registrato: 95.45.23.11 - admin - blacklist=False
+2026-04-30 11:44:42,394 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:44:52.396539", "user": "admin", "source_ip": "192.168.1.103", "service": "VPN", "blocklisted": false, "success": false}
+2026-04-30 11:44:52,397 - INFO - Evento registrato: 192.168.1.103 - admin - blacklist=False
+2026-04-30 11:44:52,421 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:45:02.423727", "user": "cliente_zjl", "source_ip": "185.130.5.253", "service": "FTP", "blocklisted": true, "success": false}
+2026-04-30 11:45:02,424 - INFO - Evento registrato: 185.130.5.253 - cliente_zjl - blacklist=True
+2026-04-30 11:45:02,436 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:45:12.438555", "user": "cliente_zjl", "source_ip": "192.168.1.101", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:45:12,439 - INFO - Evento registrato: 192.168.1.101 - cliente_zjl - blacklist=False
+2026-04-30 11:45:12,462 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:45:22.464175", "user": "luca_bianchi", "source_ip": "87.12.34.56", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:45:22,465 - INFO - Evento registrato: 87.12.34.56 - luca_bianchi - blacklist=False
+2026-04-30 11:45:22,484 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:45:32.486745", "user": "luca_bianchi", "source_ip": "192.168.1.102", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:45:32,487 - INFO - Evento registrato: 192.168.1.102 - luca_bianchi - blacklist=False
+2026-04-30 11:45:32,501 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:45:42.503280", "user": "cliente_zjl", "source_ip": "192.168.1.102", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:45:42,503 - INFO - Evento registrato: 192.168.1.102 - cliente_zjl - blacklist=False
+2026-04-30 11:45:42,527 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:45:52.530587", "user": "luca_bianchi", "source_ip": "103.115.18.200", "service": "Webmail", "blocklisted": true, "success": true}
+2026-04-30 11:45:52,531 - INFO - Evento registrato: 103.115.18.200 - luca_bianchi - blacklist=True
+2026-04-30 11:45:52,550 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:46:02.552803", "user": "luca_bianchi", "source_ip": "192.168.1.101", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:46:02,554 - INFO - Evento registrato: 192.168.1.101 - luca_bianchi - blacklist=False
+2026-04-30 11:46:02,564 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:46:12.569420", "user": "cliente_zjl", "source_ip": "192.168.1.103", "service": "FTP", "blocklisted": false, "success": true}
+2026-04-30 11:46:12,571 - INFO - Evento registrato: 192.168.1.103 - cliente_zjl - blacklist=False
+2026-04-30 11:46:12,604 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:46:22.609042", "user": "extern_geometra", "source_ip": "45.142.120.34", "service": "Portale_clienti", "blocklisted": true, "success": false}
+2026-04-30 11:46:22,614 - INFO - Evento registrato: 45.142.120.34 - extern_geometra - blacklist=True
+2026-04-30 11:46:22,660 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:46:32.664477", "user": "mario_rossi", "source_ip": "185.130.5.253", "service": "RDP", "blocklisted": true, "success": false}
+2026-04-30 11:46:32,665 - INFO - Evento registrato: 185.130.5.253 - mario_rossi - blacklist=True
+2026-04-30 11:46:32,692 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:46:42.694444", "user": "luca_bianchi", "source_ip": "103.115.18.200", "service": "VPN", "blocklisted": true, "success": false}
+2026-04-30 11:46:42,695 - INFO - Evento registrato: 103.115.18.200 - luca_bianchi - blacklist=True
+2026-04-30 11:46:42,713 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:46:52.715109", "user": "extern_geometra", "source_ip": "192.168.1.103", "service": "VPN", "blocklisted": false, "success": true}
+2026-04-30 11:46:52,715 - INFO - Evento registrato: 192.168.1.103 - extern_geometra - blacklist=False
+2026-04-30 11:46:52,728 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:47:02.730430", "user": "luca_bianchi", "source_ip": "192.168.1.102", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:47:02,731 - INFO - Evento registrato: 192.168.1.102 - luca_bianchi - blacklist=False
+2026-04-30 11:47:02,750 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:47:12.753487", "user": "cliente_zjl", "source_ip": "192.168.1.102", "service": "RDP", "blocklisted": false, "success": true}
+2026-04-30 11:47:12,754 - INFO - Evento registrato: 192.168.1.102 - cliente_zjl - blacklist=False
+2026-04-30 11:47:12,773 - WARNING - Risposta n8n non 200: 404
+{"timestamp": "2026-04-30T11:47:22.776297", "user": "extern_geometra", "source_ip": "87.12.34.56", "service": "Webmail", "blocklisted": false, "success": true}
+2026-04-30 11:47:22,777 - INFO - Evento registrato: 87.12.34.56 - extern_geometra - blacklist=False
+2026-04-30 11:47:22,806 - WARNING - Risposta n8n non 200: 404
+2026-04-30 11:47:29,209 - INFO - Simulazione interrotta dall'utente.
